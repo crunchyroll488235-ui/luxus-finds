@@ -1,27 +1,28 @@
 .tall { position: relative; } .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
 /* Billboard */
-.bill { position: relative; height: 100svh; min-height: 560px; background: var(--copper); }
+.bill { position: relative; height: 100svh; min-height: 560px; background: var(--black); }
 .billstage { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
-.billfilm { position: absolute; inset: 0; background: var(--copper); }
-.billfilm img, .billfilm video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
+.billfilm { position: absolute; inset: 0; background: var(--black); }
+.billfilm img, .billfilm video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; } /* the roller sits left of the words, the kit right of them */
 .billfilm video:not([data-live]) { opacity: 0; } /* the poster stays until the film really plays */
-.billfilm:nth-child(2) img, .billfilm:nth-child(2) video { object-position: 100% 50%; }
+.billfilm:nth-child(2) img, .billfilm:nth-child(2) video { object-position: 40% 50%; }
 .billcopy { position: absolute; inset: 0; z-index: 5; pointer-events: none; transition: color .45s; }
 .bill[data-ink=dark] { --loud: #1c1712; --text: #1c1712; } .bill[data-ink=light] { --loud: #fff; --text: #fff; } .bill[data-ink=violet] { --loud: var(--violet); --text: var(--ink); }
-.billtext { position: absolute; top: 50%; right: var(--gut); width: 39vw; transform: translateY(-46%); display: grid; gap: clamp(16px, 2vw, 28px); justify-items: start; color: var(--text); visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
-.billtext[data-for=box] { right: auto; left: var(--gut); width: 46vw; }
+.billtext { position: absolute; top: 50%; right: var(--gut); width: 33vw; transform: translateY(-46%); display: grid; gap: clamp(16px, 2vw, 28px); justify-items: start; color: var(--text); visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
+.billtext[data-for=box] { right: auto; left: var(--gut); width: 30vw; }
+.billcopy::before { content: ""; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(#0f0820b3, transparent); opacity: 0; transition: opacity .45s; } .bill[data-ink=light] .billcopy::before { opacity: 1; } /* keeps the menu readable over the box lid */
 .billtext[data-on] { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .3s .62s, visibility 0s .62s; }
-.billtext .t1, .billtext .lead { transition: color .45s; } .billtext .lead { max-width: 24em; font-weight: 500; }
+.billtext .t1, .billtext .lead { transition: color .45s; } .billtext h1.lead { font-family: var(--sans); font-weight: 500; } .billtext .lead { max-width: 24em; font-weight: 500; }
 .billtext .btn { transition: none; }
 .bill[data-ink=light] .billtext .btn { --face: #fff; --on: var(--ink); --under: var(--copper); --on-under: #1c1712; } .bill[data-ink=violet] .billtext .btn { --face: var(--violet); --under: var(--black); }
 .billtext[data-for=roller] .t1 { font-size: clamp(4.4rem, 14.5vw, 17rem); }
-/* Three words on a drum that turns with the film */
+/* Four words on a drum that turns with the film */
 .drum { perspective: 1200px; height: 1.12em; width: 100%; }
-.cyl { --r: .62em; display: block; position: relative; height: 100%; transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)) rotateX(calc(var(--turn) * 120deg)); transition: transform .8s var(--out); }
-.cyl b { font-weight: inherit; position: absolute; inset: 0; display: flex; align-items: center; backface-visibility: hidden; transform: rotateX(calc(var(--i) * -120deg)) translateZ(var(--r)); white-space: nowrap; }
+.cyl { --r: .6em; display: block; position: relative; height: 100%; transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)) rotateX(calc(var(--turn) * 90deg)); transition: transform .8s var(--out); }
+.cyl b { font-weight: inherit; position: absolute; inset: 0; display: flex; align-items: center; backface-visibility: hidden; transform: rotateX(calc(var(--i) * -90deg)) translateZ(var(--r)); white-space: nowrap; }
 .rise span { display: block; overflow: hidden; padding: .08em .1em .16em 0; margin-bottom: -.2em; white-space: nowrap; } .rise i { display: block; transform: translateY(115%) rotate(4deg); transform-origin: 0 100%; transition: transform .2s .3s; }
-.rise { font-size: clamp(3.4rem, 8vw, 10rem) !important; }
+.rise { font-size: clamp(3.2rem, 6.7vw, 8.6rem) !important; }
 [data-on] .rise i { transform: none; transition: transform 1s .66s var(--out); } [data-on] .rise span + span i { transition-delay: .8s; }
 .billnav { position: absolute; z-index: 6; right: var(--gut); bottom: clamp(18px, 3.4vh, 36px); display: flex; align-items: center; gap: 2px; color: var(--text); transition: color .45s, background-color .45s; padding: 4px 8px; border-radius: 2px; }
 .billnav button { min-width: 52px; min-height: 52px; display: grid; place-items: center; }
@@ -107,7 +108,7 @@
   .pieces a { display: block; } .piecetext h3, .pieces li[data-n="1"] h3 { margin: -.42em 0 0; font-size: clamp(3.6rem, 17vw, 7rem); }
   .inside { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding-top: 88px; gap: 10px; align-items: start; } .insidekit { align-self: center; max-height: 48svh; } .insidetext { gap: 16px; }
 }
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) and (min-width: 901px) { .billfilm:nth-child(1) img, .billfilm:nth-child(1) video { object-position: 27% 50%; } .billfilm:nth-child(2) img, .billfilm:nth-child(2) video { object-position: 74% 50%; } .billtext { width: 38vw; } .billtext[data-for=box] { width: 40vw; } .billtext[data-for=roller] .t1 { font-size: 13.4vw; } .rise { font-size: 7.4vw !important; } .billtext .lead { font-size: 1rem; } }
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) and (min-width: 901px) { .billfilm:nth-child(1) img, .billfilm:nth-child(1) video { object-position: 62% 50%; } .billfilm:nth-child(2) img, .billfilm:nth-child(2) video { object-position: 55% 50%; } .billtext { width: 31vw; } .billtext[data-for=roller] .t1 { font-size: 13vw; } .billtext[data-for=box] { width: 27vw; } .billtext[data-for=box] .rise { font-size: 5.6vw !important; } .billtext .lead { font-size: 1rem; } }
 @media (max-width: 420px) { .billnav { gap: 0; padding: 4px 2px; } .billnav button { min-width: 44px; } .petalbar { width: 30px; } .billtext .btn { padding: 0 20px; } }
 @media (max-width: 360px) { .billtext .btn { padding: 0 11px; font-size: .9rem; } .billnav { right: 8px; } .hold { padding-inline: 4px; font-size: .86rem; } }
 @media (max-width: 700px) { .arrows { display: none; } .strip li { flex-basis: 82vw; } .strip li:nth-child(even) { flex-basis: 62vw; } .compare .wrap { grid-template-columns: minmax(0, 1fr); } .compare li { font-size: clamp(2.8rem, 14vw, 4.6rem); } .compare .wrap > div:last-child { position: static; } .fur.tall { height: 230svh; } .story.tall { height: 400svh; } .opens.tall { height: 250svh; } }

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Purchase } from "@/components/Analytics";
 import { BtnLink } from "@/components/Btn";
 import { Mark } from "@/components/Mark";
 import { money } from "@/lib/money";
 import { getOrder } from "@/lib/orders";
 
-export const metadata: Metadata = { title: "Your order", robots: { index: false } };
+export const metadata: Metadata = { title: "Your order", robots: { index: false, follow: false } };
 const says = {
   test: ["Test order saved.", "Everything worked. This was a test, so nothing was charged and nothing will ship."],
   awaiting_payment: ["Thank you.", "We're waiting for the payment to be confirmed. This usually takes a few seconds. Refresh to check."],
@@ -18,6 +19,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const [title, text] = says[o.status];
   return (
     <div className="cartpage wrap order">
+      {o.status === "paid" && <Purchase number={o.number} shippingCents={o.shippingCents ?? 0} items={o.items} />}
       <Mark className="ordermark" />
       <h1 className="t1">{title}</h1>
       <p className="lead">{text}</p>

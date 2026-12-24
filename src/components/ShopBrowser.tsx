@@ -1,6 +1,5 @@
 "use client";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { categories, type Product } from "@/data/catalogue";
 import { filterProducts, sorts, type Filters, type Sort } from "@/lib/filter";
@@ -8,15 +7,17 @@ import { calm } from "@/lib/petals";
 import { Btn } from "./Btn";
 import { ProductCard } from "./ProductCard";
 
+function fromAddress(search: string): Filters {
+  const p = new URLSearchParams(search), type = p.get("type"), sort = p.get("sort") ?? "";
+  return { q: p.get("q") ?? "", type: type && categories.some((c) => c.id === type) ? type : "all", sort: sort in sorts ? (sort as Sort) : "featured", stock: p.get("stock") === "1" };
+}
+
 export function ShopBrowser({ products }: { products: Product[] }) {
-  const router = useRouter();
-  const params = useSearchParams();
-  const [f, setF] = useState<Filters>(() => ({
-    q: params.get("q") ?? "", type: categories.some((c) => c.id === params.get("type")) ? params.get("type")! : "all",
-    sort: (params.get("sort") ?? "") in sorts ? (params.get("sort") as Sort) : "featured", stock: params.get("stock") === "1",
-  }));
+  const [f, setF] = useState<Filters>(() => fromAddress(""));
   // Controls answer at once; the grid follows in an animated change.
   const [view, setView] = useState(f);
+  // The server sends the full, unfiltered shop. A shared link with filters is applied as soon as the page wakes up.
+  useEffect(() => { if (location.search) { const v = fromAddress(location.search); setF(v); setView(v); } }, []);
   const shown = useMemo(() => filterProducts(products, view), [products, view]);
 
   function change(next: Partial<Filters>) {
@@ -26,7 +27,8 @@ export function ShopBrowser({ products }: { products: Product[] }) {
     if ("startViewTransition" in document && !calm() && next.q === undefined) document.startViewTransition(apply); else setView(v);
     const u = new URLSearchParams();
     if (v.q) u.set("q", v.q); if (v.type !== "all") u.set("type", v.type); if (v.sort !== "featured") u.set("sort", v.sort); if (v.stock) u.set("stock", "1");
-    router.replace(u.size ? `/shop?${u}` : "/shop", { scroll: false });
+    // Everything is already on the page, so only the address changes. No trip to the server.
+    window.history.replaceState(null, "", u.size ? `/shop?${u}` : "/shop");
   }
   const reset = () => change({ q: "", type: "all", sort: "featured", stock: false });
 

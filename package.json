@@ -8,7 +8,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "test:e2e": "node tests/e2e/run.cjs"
+    "test:e2e": "node tests/e2e/run.cjs",
+    "test:seo": "node tests/seo.mjs",
+    "launch-check": "node --import tsx scripts/launch-check.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

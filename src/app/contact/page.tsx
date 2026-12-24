@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ContactForm } from "@/components/ContactForm";
 import { Todo } from "@/components/Page";
 import { store } from "@/data/store";
 
-export const metadata: Metadata = { title: "Contact", description: "Send Luxus Finds a message." };
+export const metadata = pageMeta({ title: "Contact Us", description: "Ask Luxus Finds about a pet hair tool, an order, shipping or returns. Send a message and we will reply by email.", path: "/contact" });
 export default function Contact() {
   return (
     <article className="page"><div className="wrap"><h1 className="t1">Say hello</h1><div className="cols2">

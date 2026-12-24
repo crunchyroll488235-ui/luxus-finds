@@ -7,7 +7,6 @@ export default function CartPage() {
   const { cart, ready, error } = useCart();
   return (
     <div className="cartpage wrap">
-      <title>Your cart | Luxus Finds</title>
       <h1 className="t1">Your cart</h1>
       {error && <p className="err" role="alert">{error}</p>}
       {cart.count ? (

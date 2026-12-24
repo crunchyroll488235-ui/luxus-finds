@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Page, Todo } from "@/components/Page";
 import { store } from "@/data/store";
 import { money } from "@/lib/money";
 
-export const metadata: Metadata = { title: "Shipping and returns" };
+export const metadata = pageMeta({ title: "Shipping and Returns", description: "Where Luxus Finds ships, what delivery costs, how long it takes, and how to send something back.", path: "/shipping-returns" });
 export default function Shipping() {
   return (
     <Page title="Shipping and returns" lead="This page is a draft. The marked parts are waiting for Luxus Finds to confirm them.">

@@ -27,7 +27,7 @@ export function Gallery({ photos, name }: { photos: Photo[]; name: string }) {
 
   const view = (p: Photo, first: boolean) => (
     <div className="shot" data-ground={p.ground} data-kind={p.kind}>
-      <Image src={p.src} alt={p.alt} width={1300} height={1300} sizes="(max-width: 900px) 100vw, 56vw" priority={first} />
+      <Image src={p.src} alt={p.alt} width={1300} height={1300} sizes="(max-width: 900px) 100vw, 56vw" preload={first} fetchPriority={first ? "high" : undefined} />
       {p.note && <span className="shotnote">{p.note}</span>}
     </div>
   );

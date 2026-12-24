@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { Page, Todo } from "@/components/Page";
 
-export const metadata: Metadata = { title: "Questions", description: "How the roller, detailer and glove work." };
+export const metadata = pageMeta({ title: "Pet Hair Tool Questions and Answers", description: "Answers about the Luxus Finds roller, detailing scraper and grooming glove: refills, handle, emptying the chamber, and what each tool is for.", path: "/faq" });
 const qa: [string, ReactNode][] = [
   ["Does the roller need sticky sheets or refills?", "No. The fabric drum lifts the hair and passes it to a chamber behind it. You empty the chamber and carry on."],
   ["Where is the handle?", "Inside the roller. Press the button, lift the lid, take the handle out, and push it into the round socket on the back until it clicks."],

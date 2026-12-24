@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Page, Todo } from "@/components/Page";
 import { store } from "@/data/store";
 
-export const metadata: Metadata = { title: "Terms" };
+export const metadata = pageMeta({ title: "Terms and Conditions", description: "The terms for buying from Luxus Finds: prices and payment, orders, returns, and using the tools safely.", path: "/terms" });
 export default function Terms() {
   return (
     <Page title="Terms" lead="A draft outline. Have a lawyer review it before you open the shop.">

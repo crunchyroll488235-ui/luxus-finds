@@ -18,7 +18,7 @@ export function Pieces({ products }: { products: Product[] }) {
           {products.map((p, i) => (
             <li key={p.slug} data-n={i}>
               <Link href={`/products/${p.slug}`}>
-                <span className="piecepic"><span className="petalbg" data-ground={["copper", "violet", "black"][i]} /><Image src={p.photos[0].src} alt="" width={1200} height={1100} sizes="(max-width: 800px) 92vw, 50vw" /></span>
+                <span className="piecepic"><span className="petalbg" data-ground={["copper", "violet", "black"][i]} /><Image src={p.photos[0].src} alt={p.photos[0].alt} width={1200} height={1100} sizes="(max-width: 800px) 92vw, 50vw" /></span>
                 <span className="piecetext"><h3 className="t2">{p.short}</h3><span className="lead">{p.line}</span><span className="piecebuy"><Price cents={p.priceCents} /><span className="link">Look closer</span></span></span>
               </Link>
             </li>

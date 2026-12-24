@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { money } from "@/lib/money";
 import { checkoutDetails, type FieldErrors } from "@/lib/validate";
+import { track } from "@/lib/track";
 import { Btn } from "./Btn";
 import { useCart } from "./CartProvider";
 import { EmptyCart } from "./CartLines";
@@ -24,6 +25,7 @@ export function CheckoutForm({ mode, countries, shippingCents }: { mode: "live" 
     const checked = checkoutDetails(data, countries);
     if ("errors" in checked) return fail(checked.errors);
     setErrors({}); setBusy(true);
+    track("begin_checkout", cart.lines);
     try {
       const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       const res = await r.json();

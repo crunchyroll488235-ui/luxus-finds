@@ -15,7 +15,7 @@ export function Intro() {
   return (
     <section ref={root} className="intro" data-ground="putty">
       <div className="wrap">
-        <div ref={pic} className="intropic"><div ref={inner}><Image src="/img/home.webp" alt="Illustration: a woman rolling a couch clean beside a golden retriever and a tabby cat" width={1884} height={1834} sizes="(max-width: 900px) 100vw, 58vw" /></div></div>
+        <div ref={pic} className="intropic"><div ref={inner}><Image src="/img/pet-hair-roller-couch-dog-and-cat.webp" alt="Illustration: a woman rolling a couch clean beside a golden retriever and a tabby cat" width={1884} height={1834} sizes="(max-width: 900px) 100vw, 58vw" /></div></div>
         <div className="introtext">
           <h2 className="t2">Keep the pets. Lose the fur.</h2>
           <p className="lead">Love a dog or a cat and you share your couch, your coat and your car with their hair. Luxus Finds makes a few good tools for that, built to be kept rather than peeled off and thrown away.</p>

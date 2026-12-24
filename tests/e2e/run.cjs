@@ -31,13 +31,13 @@ const groups = {
     const p = await ctx.newPage(); await p.goto(`${base}/shop`); await live(p);
     const n = () => p.locator(".card").count();
     assert.equal(await n(), 4);
-    await p.getByText("Grooming", { exact: true }).first().click(); await p.waitForTimeout(500); assert.equal(await n(), 1); assert.match(p.url(), /type=grooming/);
+    await p.getByText("Grooming", { exact: true }).first().click(); await p.waitForURL("**/shop?type=grooming"); assert.equal(await n(), 1);
     await p.getByText("Everything", { exact: true }).first().click(); await p.waitForTimeout(500);
     await p.getByLabel("Search").fill("carpet"); await p.waitForTimeout(300); assert.ok((await n()) >= 1 && (await n()) < 4);
     await p.getByLabel("Search").fill("zebra"); await p.waitForTimeout(300); assert.ok(await p.getByText("Nothing matches that.").isVisible());
     await p.getByRole("button", { name: "Show everything" }).click(); await p.waitForTimeout(500); assert.equal(await n(), 4);
     await p.getByLabel("Sort by").selectOption("price-up"); await p.waitForTimeout(500); assert.match(await p.locator(".card .t3").first().innerText(), /Glove/);
-    await p.goto(`${base}/shop?type=home&sort=price-down`); assert.equal(await n(), 2); assert.match(await p.locator(".card .t3").first().innerText(), /Roller/);
+    await p.goto(`${base}/shop?type=home&sort=price-down`); await live(p); assert.equal(await n(), 2); assert.match(await p.locator(".card .t3").first().innerText(), /Roller/);
     await p.getByLabel("In stock only").check(); assert.equal(await n(), 2);
     await p.locator(".card a").first().click(); await p.waitForURL("**/products/pet-hair-roller");
     await p.locator(".thumbs button").nth(1).click(); await p.waitForTimeout(1200); assert.equal(await p.locator(".thumbs button").nth(1).getAttribute("aria-pressed"), "true");
@@ -48,7 +48,7 @@ const groups = {
     const p = await ctx.newPage(); await addFrom(p, "pet-hair-roller"); assert.equal(await count(p), 1);
     await p.locator("dialog.drawer").getByRole("button", { name: "One more" }).click(); await p.waitForTimeout(500); assert.equal(await count(p), 2);
     await p.keyboard.press("Escape"); await p.waitForTimeout(600); assert.equal(await p.locator("dialog[open]").count(), 0, "Escape closes the cart");
-    await addFrom(p, "grooming-glove"); assert.equal(await count(p), 3);
+    await addFrom(p, "pet-grooming-glove"); assert.equal(await count(p), 3);
     await p.reload(); await live(p); assert.equal(await count(p), 3, "cart survives a reload");
     const q = await ctx.newPage(); await q.goto(`${base}/cart`); await live(q); assert.equal(await q.locator("main .line").count(), 2);
     assert.equal(await q.locator("main .sum strong").innerText(), "$60.00");
@@ -56,7 +56,7 @@ const groups = {
     await q.waitForTimeout(500); assert.equal(await q.locator("main .line output").first().innerText(), "10", "stops at ten");
     await q.getByRole("button", { name: /^Remove/ }).first().click(); await q.waitForTimeout(400); assert.equal(await q.locator("main .line").count(), 1);
     await q.getByRole("button", { name: /^Remove/ }).first().click(); await q.locator("main").getByText("Nothing in here yet.").waitFor();
-    await q.route("**/api/cart", (r) => r.abort()); await q.goto(`${base}/products/detailer`); await q.waitForTimeout(800); await q.locator(".info .buy .btn").click(); await q.locator("dialog.drawer[open] .line").waitFor(); assert.equal(await count(q), 1, "cart still works when the connection drops");
+    await q.route("**/api/cart", (r) => r.abort()); await q.goto(`${base}/products/pet-hair-detailing-scraper`); await q.waitForTimeout(800); await q.locator(".info .buy .btn").click(); await q.locator("dialog.drawer[open] .line").waitFor(); assert.equal(await count(q), 1, "cart still works when the connection drops");
   },
   async checkout(ctx) {
     const p = await ctx.newPage(); await p.goto(`${base}/checkout`); await p.locator("main").getByText("Nothing in here yet.").waitFor();
@@ -79,10 +79,10 @@ const groups = {
   },
   async safety(ctx) {
     const p = await ctx.newPage(); await p.goto(`${base}/shop`);
-    assert.equal((await post(p, "/api/cart", { slug: "detailer", qty: 1, mode: "add" }, { origin: "https://evil.example" })).status(), 403);
-    for (const d of [{ slug: "detailer", qty: -1, mode: "add" }, { slug: "detailer", qty: 1.5, mode: "add" }, { slug: "detailer", qty: "1", mode: "add" }, {}]) assert.equal((await post(p, "/api/cart", d)).status(), 400);
+    assert.equal((await post(p, "/api/cart", { slug: "pet-hair-detailing-scraper", qty: 1, mode: "add" }, { origin: "https://evil.example" })).status(), 403);
+    for (const d of [{ slug: "pet-hair-detailing-scraper", qty: -1, mode: "add" }, { slug: "pet-hair-detailing-scraper", qty: 1.5, mode: "add" }, { slug: "pet-hair-detailing-scraper", qty: "1", mode: "add" }, {}]) assert.equal((await post(p, "/api/cart", d)).status(), 400);
     assert.equal((await post(p, "/api/cart", { slug: "nothing", qty: 1, mode: "add" })).status(), 404);
-    const c = await (await post(p, "/api/cart", { slug: "detailer", qty: 1, mode: "add", priceCents: 1 })).json(); assert.equal(c.subtotalCents, 1400, "a price sent by the browser is ignored");
+    const c = await (await post(p, "/api/cart", { slug: "pet-hair-detailing-scraper", qty: 1, mode: "add", priceCents: 1 })).json(); assert.equal(c.subtotalCents, 1400, "a price sent by the browser is ignored");
     assert.equal((await post(p, "/api/stripe", { type: "checkout.session.completed" })).status(), 400);
     const r = await p.request.get(base); assert.equal(r.headers()["x-content-type-options"], "nosniff"); assert.match(await r.text(), /noindex/);
   },
@@ -98,7 +98,7 @@ const groups = {
     const b = await chromium.launch(), wrong = [];
     await Promise.all([320, 390, 768, 1024, 1280, 1920].map(async (w) => {
       const ctx = await b.newContext({ viewport: { width: w, height: w < 700 ? 720 : 900 } }), p = await ctx.newPage();
-      for (const u of ["/", "/shop", "/products/pet-hair-roller", "/products/detailer", "/cart", "/checkout", "/about", "/contact", "/faq", "/shipping-returns", "/privacy", "/terms"]) {
+      for (const u of ["/", "/shop", "/products/pet-hair-roller", "/products/pet-hair-detailing-scraper", "/cart", "/checkout", "/about", "/contact", "/faq", "/shipping-returns", "/privacy", "/terms", "/collections/couches-and-beds", "/collections/cars-and-carpets", "/guides", "/guides/reusable-pet-hair-remover-vs-lint-roller", "/guides/get-pet-hair-out-of-car-carpet"]) {
         await p.goto(base + u, { waitUntil: "domcontentloaded" }); await p.waitForTimeout(150);
         const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0) wrong.push(`${w}px ${u} is ${over}px too wide`);
         const h = await p.locator("h1").count(); if (h !== 1) wrong.push(`${u} has ${h} h1`);

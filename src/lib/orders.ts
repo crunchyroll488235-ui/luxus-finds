@@ -4,9 +4,8 @@ import Stripe from "stripe";
 import { readyForLivePayments, store } from "@/data/store";
 import { cartId, clearCart, readCart } from "./cart";
 import { db } from "./db";
+import { siteUrl } from "./site";
 import type { CheckoutDetails } from "./validate";
-
-export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
 /** Live payments need Stripe keys and confirmed prices, shipping and support address. */
 export const paymentMode = (): "live" | "test" => (process.env.STRIPE_SECRET_KEY && readyForLivePayments() ? "live" : "test");

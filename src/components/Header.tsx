@@ -8,7 +8,7 @@ import { Dialog } from "./Dialog";
 import { Bud, Mark } from "./Mark";
 import { BtnLink } from "./Btn";
 
-const links = [["/shop", "Shop"], ["/products/pet-hair-control-kit", "The kit"], ["/about", "About"], ["/faq", "Help"]] as const;
+const links = [["/shop", "Shop"], ["/products/pet-hair-control-kit", "The kit"], ["/guides", "Guides"], ["/about", "About"], ["/faq", "Help"]] as const;
 
 export function Header() {
   const path = usePathname();

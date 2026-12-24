@@ -18,8 +18,8 @@ test("totals are exact in cents", () => {
 });
 test("search, category, sort and stock filters", () => {
   assert.equal(filterProducts(catalogue, all).length, 4);
-  assert.deepEqual(filterProducts(catalogue, { ...all, type: "grooming" }).map((p) => p.slug), ["grooming-glove"]);
-  assert.ok(filterProducts(catalogue, { ...all, q: "CARPET" }).some((p) => p.slug === "detailer"));
+  assert.deepEqual(filterProducts(catalogue, { ...all, type: "grooming" }).map((p) => p.slug), ["pet-grooming-glove"]);
+  assert.ok(filterProducts(catalogue, { ...all, q: "CARPET" }).some((p) => p.slug === "pet-hair-detailing-scraper"));
   assert.equal(filterProducts(catalogue, { ...all, q: "zebra" }).length, 0);
   const up = filterProducts(catalogue, { ...all, sort: "price-up" }).map((p) => p.priceCents);
   assert.deepEqual(up, [...up].sort((a, b) => a - b));

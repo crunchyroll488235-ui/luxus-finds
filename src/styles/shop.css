@@ -43,10 +43,12 @@
 .buy { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; } .buy .qty { height: 54px; } .buy .btn { flex: 1; min-width: 170px; } .buy .err { width: 100%; }
 .details { margin-top: 18px; } .details div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #231d2b38; } .details dt { font-weight: 600; }
 .feats .wrap { padding-block: clamp(60px, 8vw, 130px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(34px, 4vw, 64px); } .feats h2 { margin-bottom: 12px; }
-.how .wrap { padding-block: clamp(60px, 8vw, 130px); display: grid; gap: clamp(36px, 7vw, 120px); align-items: center; } .how[data-film] .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.how .wrap { padding-block: clamp(60px, 8vw, 130px); display: grid; gap: clamp(36px, 7vw, 120px); align-items: center; } .how[data-film] ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 clamp(20px, 3vw, 50px); }
 .how ol { margin-top: 34px; display: grid; } .how li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 16px 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .how:not([data-film]) .wrap > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; } .how:not([data-film]) ol { margin-top: 0; }
-.film { position: relative; } .film video { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #000; }
+.film { position: relative; } .film video { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #000; }
+.filmnote { margin-top: 10px; }
+@media (max-aspect-ratio: 4/5) { .film video { aspect-ratio: 9/16; } }
 .play { position: absolute; inset: 0; display: grid; align-content: end; justify-items: start; padding: clamp(18px, 3vw, 34px); color: #fff; text-align: left; background: linear-gradient(transparent 55%, #17181acc); }
 .play span { font: italic 500 clamp(2rem, 3.4vw, 3.3rem)/1 var(--serif); } .play span::before { content: ""; display: inline-block; width: .72em; height: .8em; margin-right: .3em; background: var(--copper); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform .4s var(--out); } .play:hover span::before { transform: translateX(8px) scale(1.15); }
 .play small { font-size: .9rem; margin-top: 8px; }
@@ -74,7 +76,7 @@
 @media (max-width: 1100px) { .filters { grid-template-columns: 1fr 1fr; } .chips { grid-column: 1/-1; } }
 @media (max-width: 900px) {
   .pdp { grid-template-columns: minmax(0, 1fr); } .gallery { position: relative; height: min(118vw, 78svh); } .info { padding: 34px var(--gut) 60px; } .shotnote { top: 78px; }
-  .split, .how[data-film] .wrap, .page .cols2, .how:not([data-film]) .wrap > div { grid-template-columns: minmax(0, 1fr); } .split aside { position: static; }
+  .split, .page .cols2, .how:not([data-film]) .wrap > div { grid-template-columns: minmax(0, 1fr); } .split aside { position: static; }
 }
 @media (max-width: 700px) {
   .grid > *, .grid > :nth-child(n) { grid-column: 1/-1 !important; margin-top: 0 !important; }
@@ -86,3 +88,17 @@
 /* The header sits on top of the product picture, so the logo follows the picture's colour. */
 :root:has(.stage > div:last-child :is([data-ground=violet], [data-ground=black])) .head:not([data-solid]) .logo { color: #fff; --cut: transparent; }
 @media (max-width: 900px) { :root:has(.stage > div:last-child :is([data-ground=violet], [data-ground=black])) .head:not([data-solid]) { color: #fff; } }
+
+/* Breadcrumbs, collections, guides */
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; } .crumbs li + li::before { content: "/"; margin-inline: 9px; opacity: .5; } .crumbs a { display: inline-block; padding: 5px 0; } .crumbs [aria-current] { opacity: .8; }
+.shop .crumbs, .page .crumbs { margin-bottom: 18px; } .shoplead { margin: calc(clamp(28px, 4vw, 60px) * -.4) 0 clamp(30px, 4vw, 56px); max-width: 44em; }
+.places2 { margin-top: clamp(60px, 8vw, 130px); } .places2 ul, .onlinks { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 18px; } .prose .onlinks { list-style: none; padding: 0; display: grid; gap: 10px; }
+.shop.collection { padding-bottom: 0; } .collectiontop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 6vw; align-items: center; margin-bottom: clamp(50px, 7vw, 110px); } .collectiontop img { width: 100%; height: auto; } .collectiontop figcaption { margin-top: 8px; }
+.collection .feats { margin-top: clamp(60px, 8vw, 130px); } .collection .feats h2 { margin-bottom: 8px; } .onward .wrap { padding-block: clamp(50px, 7vw, 110px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 6vw; } .onward ul { display: grid; gap: 10px; margin-top: 18px; justify-items: start; }
+.more .wrap { padding-block: clamp(60px, 8vw, 130px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 7vw; } .prose h2.t2 { font: italic 500 var(--t2)/.95 var(--serif); margin: 0 0 8px; }
+.guidelist { margin-top: clamp(30px, 5vw, 70px); } .guidelist li { border-top: 1px solid #231d2b3d; } .guidelist a { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 10px 5vw; align-items: baseline; padding: 30px 0; text-decoration: none; } .guidelist a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; }
+.byline { margin: 18px 0 0; } .guidepic { margin: clamp(26px, 3.4vw, 50px) 0; } .guidepic img { width: 100%; height: auto; } .guidepic figcaption { margin-top: 8px; }
+.guide { padding-bottom: 0; } .guidebody { margin: 0 auto clamp(60px, 8vw, 120px); max-width: 43rem; gap: 26px; } .guidebody section { display: grid; gap: 12px; } .guidebody ol { list-style: decimal; padding-left: 1.4em; display: grid; gap: 12px; } .guidebody h2 { margin-top: 14px; }
+.tablewrap { overflow-x: auto; } .tablewrap table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .95rem; } .tablewrap th, .tablewrap td { text-align: left; vertical-align: top; padding: 13px 16px 13px 0; border-top: 1px solid #231d2b3d; } .tablewrap thead th { border: 0; font-weight: 600; } .tablewrap tbody th { font-weight: 500; }
+.consent { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; max-width: 620px; padding: 18px 20px; display: grid; gap: 12px; border-radius: 2px; } .consent div { display: flex; gap: 10px; } .consent button { min-height: 46px; padding: 0 20px; border: 1.5px solid currentColor; font-weight: 600; border-radius: 2px; }
+@media (max-width: 900px) { .collectiontop, .more .wrap, .guidelist a { grid-template-columns: minmax(0, 1fr); } }

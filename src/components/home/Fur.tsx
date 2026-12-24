@@ -81,7 +81,7 @@ export function Fur() {
       <div className="pin">
         <div className="furtext"><h2 id="fur-title" className="t1">No sticky sheets. <br />No refills.</h2><div ref={after}><p className="t3">Just roll, open, and empty.</p></div></div>
         <canvas ref={canvas} aria-hidden="true" />
-        <img ref={roller} src="/img/roller.webp" alt="" className="furroller" loading="lazy" decoding="async" width={1300} height={1225} />
+        <img ref={roller} src="/img/self-cleaning-pet-hair-roller.webp" alt="" className="furroller" loading="lazy" decoding="async" width={1300} height={1225} />
       </div>
     </section>
   );

@@ -1,11 +1,12 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { calm } from "@/lib/petals";
 
 const places = [
-  { img: "couch", name: "Couches", tool: "Roller" }, { img: "car", name: "Car seats", tool: "Detailer" }, { img: "bed", name: "Beds", tool: "Roller" },
-  { img: "carpet", name: "Carpets", tool: "Detailer" }, { img: "coat", name: "Clothes", tool: "Roller" },
+  { img: "pet-hair-roller-on-couch", name: "Couches", tool: "Roller", href: "/collections/couches-and-beds" }, { img: "pet-hair-scraper-on-car-seat", name: "Car seats", tool: "Detailer", href: "/collections/cars-and-carpets" }, { img: "pet-hair-roller-on-pet-bed", name: "Beds", tool: "Roller", href: "/collections/couches-and-beds" },
+  { img: "pet-hair-scraper-on-carpet", name: "Carpets", tool: "Detailer", href: "/collections/cars-and-carpets" }, { img: "pet-hair-roller-on-coat", name: "Clothes", tool: "Roller", href: "/collections/clothes-and-coats" },
 ];
 
 export function Places() {
@@ -21,10 +22,10 @@ export function Places() {
         onPointerMove={(e) => { if (drag.current) strip.current!.scrollLeft = drag.current.left - (e.clientX - drag.current.x); }}
         onPointerUp={() => { drag.current = null; delete strip.current!.dataset.drag; }} onPointerCancel={() => { drag.current = null; delete strip.current!.dataset.drag; }}>
         {places.map((p) => (
-          <li key={p.img}><Image src={`/img/scene-${p.img}.webp`} alt={`Illustration: the ${p.tool.toLowerCase()} on ${p.name.toLowerCase()}`} width={1100} height={830} sizes="(max-width: 700px) 82vw, 46vw" draggable={false} /><p><span className="t3">{p.name}</span><span>{p.tool}</span></p></li>
+          <li key={p.img}><Image src={`/img/${p.img}.webp`} alt={`Illustration: the ${p.tool.toLowerCase()} on ${p.name.toLowerCase()}`} width={1100} height={830} sizes="(max-width: 700px) 82vw, 46vw" draggable={false} /><p><Link href={p.href} className="t3" draggable={false}>{p.name}</Link><span>{p.tool}</span></p></li>
         ))}
       </ul>
-      <p className="wrap small">These scenes are illustrations. The films on this site are real footage.</p>
+      <p className="wrap small">These scenes are illustrations. The films are 3D renderings of our products.</p>
     </section>
   );
 }

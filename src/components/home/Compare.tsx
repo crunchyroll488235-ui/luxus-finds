@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef } from "react";
 import { span, useScrub } from "@/lib/motion";
 
@@ -13,7 +14,7 @@ export function Compare() {
     <section ref={root} className="compare" data-ground="white" aria-label="Sticky sheets compared with the roller">
       <div className="wrap">
         <div data-strike><h2 className="t4">With sticky sheets</h2><ol>{sticky.map((s) => <li key={s} className="t2"><span>{s}</span></li>)}</ol></div>
-        <div><h2 className="t4">With the roller</h2><ol>{ours.map((s) => <li key={s} className="t2">{s}</li>)}</ol></div>
+        <div><h2 className="t4">With the roller</h2><ol>{ours.map((s) => <li key={s} className="t2">{s}</li>)}</ol><p style={{ marginTop: 28 }}><Link href="/guides/reusable-pet-hair-remover-vs-lint-roller" className="link">Reusable pet hair remover vs lint roller: the full comparison</Link></p></div>
       </div>
     </section>
   );

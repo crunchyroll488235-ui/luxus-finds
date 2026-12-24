@@ -19,7 +19,7 @@ export function BoxOpens() {
       <div className="pin" ref={pin}>
         <div className="inside">
           <div className="insidetext"><h2 id="opens-title" className="t2">For the pets who make home feel like home.</h2><p className="lead">The words inside the lid. Under them: one roller, one detailer, one grooming glove.</p><BtnLink href="/products/pet-hair-control-kit">Open the kit</BtnLink></div>
-          <Image className="insidekit" src="/img/kit.webp" alt="Roller, detailer and grooming glove" width={1500} height={1200} sizes="(max-width: 900px) 100vw, 56vw" />
+          <Image className="insidekit" src="/img/pet-hair-control-kit-tools.webp" alt="Roller, detailer and grooming glove" width={1500} height={1200} sizes="(max-width: 900px) 100vw, 56vw" />
         </div>
         <div className="lid" data-ground="putty" aria-hidden="true">
           <div className="lidart"><Wordmark /><Mark line={6} /><i /><p className="lidcaps">Pet hair control kit</p><p className="lidsmall">Roller · Detailer · Grooming glove</p><p className="t4">Less fur. More cuddles.</p></div>

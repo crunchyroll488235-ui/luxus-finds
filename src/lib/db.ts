@@ -23,9 +23,18 @@ function address() {
   return { url: `file:${path.join(dir, "luxus.db")}` };
 }
 
+/** Old product address on the left, new one on the right. Stock, price and saved carts move with it. */
+const renamed = [["detailer", "pet-hair-detailing-scraper"], ["grooming-glove", "pet-grooming-glove"]];
+
 async function open(): Promise<Client> {
   const client = createClient(address());
   await client.batch(schema, "write");
+  await client.batch(renamed.flatMap(([from, to]) => [
+    { sql: "INSERT INTO products (slug, price_cents, stock, active) SELECT ?, price_cents, stock, active FROM products WHERE slug = ? ON CONFLICT(slug) DO NOTHING", args: [to, from] },
+    { sql: "UPDATE OR IGNORE cart_items SET slug = ? WHERE slug = ?", args: [to, from] },
+    { sql: "DELETE FROM cart_items WHERE slug = ?", args: [from] },
+    { sql: "DELETE FROM products WHERE slug = ?", args: [from] },
+  ]), "write");
   // New products are added from the catalogue. Prices and stock already in the database win.
   await client.batch(
     catalogue.map((p) => ({ sql: `INSERT INTO products (slug, price_cents, stock) VALUES (?, ?, ?) ON CONFLICT(slug) DO NOTHING`, args: [p.slug, p.priceCents, p.stock] })),

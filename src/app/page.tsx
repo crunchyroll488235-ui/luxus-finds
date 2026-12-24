@@ -9,8 +9,10 @@ import { Pieces } from "@/components/home/Pieces";
 import { Places } from "@/components/home/Places";
 import { RollStory } from "@/components/home/RollStory";
 import { getProducts } from "@/lib/products";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 60;
+export const metadata = pageMeta({ title: "Reusable Pet Hair Removal Tools", description: "Reusable tools for homes with pets: a self-cleaning pet hair roller, a detailing scraper and a grooming glove. No sticky sheets, no refills.", path: "/" });
 
 export default async function Home() {
   const products = await getProducts();
