@@ -4,7 +4,7 @@ Researched on December 24, 2026, by reading live search results in US English.
 
 **What this research can't tell you.** I had no access to a tool that reports search volume, such as Google Ads Keyword Planner, Ahrefs or Semrush. This document contains no volume figures, because any number here would be a guess. "Competition" below is my judgement from who fills the first page, not a measured score. Once Search Console has a few weeks of data, let its real queries overrule this plan.
 
-**Market.** The box gives a Massachusetts address, and the shop is set to US dollars and US English. I took the United States as the starting market because of what is printed on the product. Please confirm it. If you sell somewhere else first, the wording changes ("sofa" and "hoover" in the UK, for example).
+**Market.** The United States, confirmed on December 25, 2026. The shop uses US dollars and US English, and the keywords use American words such as "couch" and "vacuum". If you add another country later, it needs its own research, because the words change ("sofa" and "hoover" in the UK, for example).
 
 ## Who you are up against
 

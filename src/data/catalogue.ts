@@ -62,7 +62,7 @@ export const catalogue: Product[] = [
     stock: 40,
     featured: 1,
     photos: [
-      { src: "/img/pet-hair-control-kit-box.webp", alt: "The Luxus Finds box, putty coloured with a violet butterfly", kind: "cutout", ground: "violet" },
+      { src: "/img/pet-hair-control-kit-box.webp", alt: "The Luxus Finds box, putty colored with a violet butterfly", kind: "cutout", ground: "violet" },
       { src: "/img/pet-hair-control-kit-box-open.webp", alt: "The box open, showing a black interior with a copper butterfly", kind: "photo", ground: "black" },
       { src: "/img/pet-hair-control-kit-tools.webp", alt: "Roller, detailer and glove together", kind: "cutout", ground: "copper" },
       { src: "/img/pet-hair-control-kit-contents.webp", alt: "Roller carton and grooming glove packed in the box", kind: "photo", ground: "putty", note: "As it arrives" },

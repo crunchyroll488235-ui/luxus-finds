@@ -9,7 +9,7 @@ export const store = {
   region: "Massachusetts, USA",
   tagline: "Less fur. More cuddles.",
   currency: "USD",
-  /** Language and region of the copy. The box gives a US address; change this if you sell elsewhere first. */
+  /** Language and region of the copy. The United States is the first market. */
   locale: "en-US",
   /** Links to profiles you really own, such as Instagram. They tell search engines the brand is one business. */
   profiles: [] as string[],

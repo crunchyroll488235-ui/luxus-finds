@@ -31,7 +31,7 @@ npm run launch-check
 | What | Where |
 |---|---|
 | Real prices and stock | `src/data/catalogue.ts` for a new database, then the `products` table once the shop has run |
-| `pricesConfirmed`, `shippingCents`, `supportEmail`, countries, delivery time, returns | `src/data/store.ts` |
+| `pricesConfirmed`, `shippingCents`, `supportEmail`, delivery time, returns | `src/data/store.ts` |
 | Anything marked "To confirm" on the site | search the code for `<Todo` |
 | Privacy and Terms pages | drafts, need a lawyer |
 

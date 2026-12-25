@@ -44,7 +44,7 @@ What was already good: pages arrive as finished HTML, no broken links, real 404 
 - **Two products renamed** to what people call them: `/products/pet-hair-detailing-scraper` and `/products/pet-grooming-glove`. Prices, stock and saved carts move along.
 - **Products.** Each has a search title, original description, details, questions, breadcrumbs and links to its collections and guides.
 - **Links.** Homepage to collections to products, products to guides, guides back to both. The footer and menu reach everything.
-- **Language.** US English and US dollars. No `hreflang`, because there is only one version. This follows the US address on the box, so **please confirm your market**.
+- **Language.** US English and US dollars. No `hreflang`, because there is only one version. You confirmed the United States as the first market on December 25, 2026.
 - **Analytics.** Google Analytics 4 with product views, add to cart, checkout and purchases. Off until you add an ID, and off for each visitor until they agree. Private order links are never sent.
 - **Shop filters** no longer ask the server for a new page on every click.
 
@@ -133,7 +133,7 @@ These need a public address, so nobody could run them yet: Google's [Rich Result
 2. A domain and hosting.
 3. Shipping price, delivery time and returns. Google's shop listings ask for them too.
 4. A support email address.
-5. The countries you sell to.
+5. US sales tax: where you must collect it, and how. The checkout does not add tax yet. An accountant can tell you which states apply.
 6. Barcode numbers, and your real social profiles if you have any.
 7. A lawyer's check of Privacy and Terms, including the analytics wording.
 
